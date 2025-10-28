@@ -1,0 +1,17 @@
+<section class="mt-2">
+  <div class="flex flex-wrap gap-3 justify-center px-4 max-w-4xl mx-auto">
+    @for (region of regions; track region) {
+    <label class="cursor-pointer">
+      <input type="radio" name="region" [value]="region" [checked]="selectedRegion() === region"
+        (change)="selectedRegion.set(region)" class="hidden">
+      <span class="btn transition-all duration-200 rounded-xl font-medium text-sm sm:text-base px-4"
+        [class.btn-primary]="selectedRegion() === region" [class.btn-outline]="selectedRegion() !== region">
+        {{region}}
+      </span>
+    </label>
+    }
+  </div>
+</section>
+
+<country-list [countries]="countryResource.value() ?? []" [errorMessage]="countryResource.error()"
+  [isEmpty]="countryResource.value()?.length == 0" [isLoading]="countryResource.isLoading()" />

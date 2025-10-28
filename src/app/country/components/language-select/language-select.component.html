@@ -1,0 +1,12 @@
+<section class="mt-2">
+  <div class="flex flex-row items-center justify-center gap-2">
+    <select class="select select-primary max-w-xs mt-2">
+      <option disabled selected>Selecciona un Idioma</option>
+      @for (lang of languagesList(); track lang.languageCode) {
+      <option [value]="lang.languageCode">
+        {{ lang.languageCode }}
+      </option>
+      }
+    </select>
+  </div>
+</section>
